@@ -30,7 +30,9 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void disabledInit() {}
+  public void disabledInit() {
+    LimelightHelpers.SetThrottle("limelight-main", 200);
+  }
 
   @Override
   public void disabledPeriodic() {
@@ -38,7 +40,9 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void disabledExit() {}
+  public void disabledExit() {
+    LimelightHelpers.SetThrottle("limelight-main", 0);
+  }
 
   @Override
   public void autonomousInit() {
@@ -53,7 +57,9 @@ public class Robot extends TimedRobot {
   public void autonomousPeriodic() {}
 
   @Override
-  public void autonomousExit() {}
+  public void autonomousExit() {
+    SystemVariables.runShooter = false;
+  }
 
   @Override
   public void teleopInit() {
